@@ -1,45 +1,57 @@
-"use client";
+'use client';
 
-import React, { useEffect } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { Form, FormField, FormItem, FormLabel, FormControl, FormMessage } from "@/components/ui/form";
-import { SignUpSchema, SignUpFormValues } from "@/types/signUpTypes";
-import { Loader2 } from "lucide-react";
+import { useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import {
+  Form,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormControl,
+  FormMessage,
+} from '@/components/ui/form';
+import { SignUpSchema, type SignUpFormValues } from '@/types/signUpTypes';
+import { Loader2 } from 'lucide-react';
 
 export function SignUpForm() {
   const form = useForm<SignUpFormValues>({
     resolver: zodResolver(SignUpSchema),
     defaultValues: {
-      name: "",
-      email: "",
-      phone: "",
-      password: "",
-      confirmPassword: "",
-      collegeName: "",
-      collegeCity: "",
+      name: '',
+      email: '',
+      phone: '',
+      password: '',
+      confirmPassword: '',
+      collegeName: '',
+      collegeCity: '',
       isAmritaCBStudent: false,
     },
   });
 
-  const { handleSubmit, watch, setValue, formState: { isSubmitting } } = form;
+  const {
+    handleSubmit,
+    watch,
+    setValue,
+    formState: { isSubmitting },
+  } = form;
 
-  const isAmritaCBStudent = watch("isAmritaCBStudent");
+  const isAmritaCBStudent = watch('isAmritaCBStudent');
 
   useEffect(() => {
     if (isAmritaCBStudent) {
-      setValue("collegeName", "Amrita Vishwa Vidyapeetham");
-      setValue("collegeCity", "Coimbatore");
+      setValue('collegeName', 'Amrita Vishwa Vidyapeetham');
+      setValue('collegeCity', 'Coimbatore');
     } else {
-      setValue("collegeName", "");
-      setValue("collegeCity", "");
+      setValue('collegeName', '');
+      setValue('collegeCity', '');
     }
   }, [isAmritaCBStudent, setValue]);
 
   const onSubmit = (data: SignUpFormValues) => {
-    console.log("Form Data:", data);
+    console.log('Form Data:', data);
   };
 
   return (
@@ -93,7 +105,11 @@ export function SignUpForm() {
               <FormItem>
                 <FormLabel>Password</FormLabel>
                 <FormControl>
-                  <Input {...field} type="password" placeholder="Enter your password" />
+                  <Input
+                    {...field}
+                    type="password"
+                    placeholder="Enter your password"
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -106,7 +122,11 @@ export function SignUpForm() {
               <FormItem>
                 <FormLabel>Confirm Password</FormLabel>
                 <FormControl>
-                  <Input {...field} type="password" placeholder="Confirm your password" />
+                  <Input
+                    {...field}
+                    type="password"
+                    placeholder="Confirm your password"
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -164,14 +184,18 @@ export function SignUpForm() {
         </div>
 
         <div className="mt-4 flex justify-center">
-          <Button type="submit" className="w-full max-w-xl" disabled={isSubmitting}>
+          <Button
+            type="submit"
+            className="w-full max-w-xl"
+            disabled={isSubmitting}
+          >
             {isSubmitting ? (
               <div className="flex items-center justify-center gap-2">
                 <Loader2 className="animate-spin" />
                 Submitting...
               </div>
             ) : (
-              "Sign Up"
+              'Sign Up'
             )}
           </Button>
         </div>
