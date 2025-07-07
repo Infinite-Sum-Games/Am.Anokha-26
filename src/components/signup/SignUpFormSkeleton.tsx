@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { SkeletonBlock } from "@/components/SkeletonBlock";
+import { SkeletonBlock } from '@/components/SkeletonBlock';
 
 export function SignUpFormSkeleton() {
   return (
@@ -10,7 +10,7 @@ export function SignUpFormSkeleton() {
           <SkeletonBlock className="h-4 w-24" />
           <SkeletonBlock className="h-10 w-full rounded-md" />
         </div>
-        
+
         <div className="space-y-2">
           <SkeletonBlock className="h-4 w-20" />
           <SkeletonBlock className="h-10 w-full rounded-md" />
