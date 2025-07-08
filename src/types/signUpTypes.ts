@@ -9,7 +9,7 @@ export const SignUpSchema = z
     confirmPassword: z.string().min(8, 'Please confirm your password'),
     collegeName: z.string().min(1, 'College name is required'),
     collegeCity: z.string().min(1, 'College city is required'),
-    isAmritaCBStudent: z.boolean().optional(),
+    isAmritaCB: z.boolean().optional(),
   })
   .refine((data) => data.password === data.confirmPassword, {
     path: ['confirmPassword'],
@@ -17,21 +17,17 @@ export const SignUpSchema = z
   })
   .refine(
     (data) =>
-      !data.isAmritaCBStudent ||
-      data.collegeName === 'Amrita Vishwa Vidyapeetham',
+      !data.isAmritaCB || data.collegeName === 'Amrita Vishwa Vidyapeetham',
     {
       path: ['collegeName'],
       message:
         'College name must be Amrita Vishwa Vidyapeetham if you are from Amrita Coimbatore',
     },
   )
-  .refine(
-    (data) => !data.isAmritaCBStudent || data.collegeCity === 'Coimbatore',
-    {
-      path: ['collegeCity'],
-      message:
-        'College city must be Coimbatore if you are from Amrita Coimbatore',
-    },
-  );
+  .refine((data) => !data.isAmritaCB || data.collegeCity === 'Coimbatore', {
+    path: ['collegeCity'],
+    message:
+      'College city must be Coimbatore if you are from Amrita Coimbatore',
+  });
 
 export type SignUpFormValues = z.infer<typeof SignUpSchema>;
