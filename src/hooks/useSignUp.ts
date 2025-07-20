@@ -1,15 +1,28 @@
-'use client';
-
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useMutation } from '@tanstack/react-query';
+import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Form } from '@/components/ui/form';
+import toast from 'react-hot-toast';
 import { type SignUpFormValues, SignUpSchema } from '@/types/signUpTypes';
-import { SignUpFormDesktop } from './SignUpFormDesktop';
-import { SignUpFormMobile } from './SignUpFormMobile';
 
-export function SignUpForm() {
+export function useSignUp() {
   const [step, setStep] = useState(0);
+  const router = useRouter();
+
+  const { mutate: signup, isPending } = useMutation({
+    mutationFn: async (data: SignUpFormValues) => {
+      // Signup data to be sent to backend here
+      console.log('Signup Data:', data);
+    },
+    onSuccess: () => {
+      toast.success('Signup Successful! Verify your OTP...');
+      router.push('/signup/verify');
+    },
+    onError: () => {
+      toast.error('Signup Failed! Please try again...');
+    },
+  });
 
   const form = useForm<SignUpFormValues>({
     resolver: zodResolver(SignUpSchema),
@@ -26,13 +39,7 @@ export function SignUpForm() {
     shouldFocusError: false,
   });
 
-  const {
-    watch,
-    setValue,
-    reset,
-    trigger,
-    formState: { isSubmitting },
-  } = form;
+  const { watch, setValue, trigger } = form;
 
   const isAmritaCB = watch('isAmritaCB') ?? false;
 
@@ -47,9 +54,7 @@ export function SignUpForm() {
   }, [isAmritaCB, setValue]);
 
   const onSubmit = (data: SignUpFormValues) => {
-    console.log('Form Data:', data);
-    reset();
-    setStep(0);
+    signup(data);
   };
 
   const nextStep = async () => {
@@ -68,27 +73,13 @@ export function SignUpForm() {
 
   const prevStep = () => setStep((s) => Math.max(s - 1, 0));
 
-  return (
-    <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)}>
-        <div className="block md:hidden">
-          <SignUpFormMobile
-            form={form}
-            step={step}
-            nextStep={nextStep}
-            prevStep={prevStep}
-            isSubmitting={isSubmitting}
-            isAmritaCB={isAmritaCB}
-          />
-        </div>
-        <div className="hidden md:block">
-          <SignUpFormDesktop
-            form={form}
-            isSubmitting={isSubmitting}
-            isAmritaCB={isAmritaCB}
-          />
-        </div>
-      </form>
-    </Form>
-  );
+  return {
+    form,
+    step,
+    isPending,
+    isAmritaCB,
+    onSubmit,
+    nextStep,
+    prevStep,
+  };
 }

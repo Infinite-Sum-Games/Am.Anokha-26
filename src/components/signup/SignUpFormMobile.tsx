@@ -32,11 +32,14 @@ export function SignUpFormMobile({
 }: SignUpFormMobileProps) {
   return (
     <div className="md:hidden">
-      <div className="w-full bg-gray-200 h-2 rounded-full overflow-hidden mb-4">
-        <div
-          className="bg-blue-600 h-full transition-all duration-300"
-          style={{ width: `${((step + 1) / 3) * 100}%` }}
-        />
+      <div className="flex items-center gap-3 mb-4">
+        <div className="flex-1 bg-gray-200 h-2 rounded-full overflow-hidden">
+          <div
+            className="bg-blue-600 h-full transition-all duration-300"
+            style={{ width: `${((step + 1) / 3) * 100}%` }}
+          />
+        </div>
+        <span className="text-sm text-gray-500">{step + 1}/3</span>
       </div>
 
       <div className="grid grid-cols-1 gap-4">
@@ -88,15 +91,15 @@ export function SignUpFormMobile({
                 name="isAmritaCB"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Are you from Amrita Coimbatore ?</FormLabel>
                     <FormControl>
                       <input
                         type="checkbox"
                         checked={field.value}
                         onChange={field.onChange}
-                        className="ml-2"
+                        className="mr-2"
                       />
                     </FormControl>
+                    <FormLabel>Are you from Amrita Coimbatore ?</FormLabel>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -175,7 +178,7 @@ export function SignUpFormMobile({
         )}
       </div>
 
-      <div className="flex justify-between pt-2 gap-2">
+      <div className="flex justify-between pt-4 gap-2">
         {step > 0 ? (
           <Button
             type="button"

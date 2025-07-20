@@ -73,15 +73,15 @@ export function SignUpFormDesktop({
             name="isAmritaCB"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Are you from Amrita Coimbatore ?</FormLabel>
                 <FormControl>
                   <input
                     type="checkbox"
                     checked={field.value}
                     onChange={field.onChange}
-                    className="ml-2"
+                    className="mr-2"
                   />
                 </FormControl>
+                <FormLabel>Are you from Amrita Coimbatore ?</FormLabel>
                 <FormMessage />
               </FormItem>
             )}
@@ -157,7 +157,7 @@ export function SignUpFormDesktop({
         />
       </div>
 
-      <div className="mt-4 flex justify-center">
+      <div className="mt-6 flex justify-center">
         <Button
           type="submit"
           className="w-full max-w-xl"
