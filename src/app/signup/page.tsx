@@ -20,7 +20,7 @@ export default function SignUpPage() {
       <Card className="w-full max-w-xl">
         <CardHeader className="flex flex-col items-center pt-2">
           <Image
-            src="/anokha-logo.png"
+            src="/logo.png"
             alt="Anokha Logo"
             width={200}
             height={80}
