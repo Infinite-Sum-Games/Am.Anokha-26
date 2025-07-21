@@ -27,19 +27,21 @@ export const LoginForm: React.FC<LoginFormProps> = ({
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="space-y-4 w-full max-w-md mx-auto pt-2 pb-6 px-6 bg-white rounded-lg shadow-md"
+      className="space-y-4 w-full max-w-md mx-auto pt-2 pb-6 px-6 glass"
     >
       <div className="flex items-center justify-center mb-2">
         <Image
-          src="/logo.png"
+          src="/logo_w.png"
           alt="Anokha Logo"
           width={200}
           height={150}
           priority
         />
       </div>
-      <h2 className="text-2xl font-bold text-center text-primary">Login</h2>
-      <p className="text-center text-muted-foreground mb-6">Welcome back</p>
+      <h2 className="text-2xl font-bold text-center text-anokha-accent tech-heading">
+        Login
+      </h2>
+      <p className="text-center text-anokha-blue-400 mb-6">Welcome back</p>
 
       {/* Email */}
       <div className="space-y-2">
@@ -72,20 +74,28 @@ export const LoginForm: React.FC<LoginFormProps> = ({
       <div className="flex justify-end">
         <Link
           href="/forgot-password"
-          className="text-sm text-primary hover:underline"
+          className="text-sm text-anokha-blue-400 hover:text-anokha-accent hover:underline transition-colors"
         >
           Forgot password?
         </Link>
       </div>
 
-      <Button type="submit" className="w-full" disabled={isSubmitting}>
-        {isSubmitting ? 'Logging in…' : 'Log in'}
+      <Button
+        type="submit"
+        className="w-full"
+        variant="default"
+        disabled={isSubmitting}
+      >
+        {isSubmitting ? 'Logging in…' : 'Log in'}
       </Button>
 
-      <p className="text-center text-sm text-muted-foreground">
+      <p className="text-center text-sm text-anokha-blue-400">
         Don’t have an account?{' '}
-        <Link href="/register" className="text-primary hover:underline">
-          Sign up
+        <Link
+          href="/register"
+          className="text-anokha-accent hover:underline hover:text-anokha-blue-400 transition-colors"
+        >
+          Sign up
         </Link>
       </p>
     </form>
