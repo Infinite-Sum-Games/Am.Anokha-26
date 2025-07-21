@@ -37,16 +37,18 @@ export function OtpVerificationForm() {
   }
 
   return (
-    <OtpVerficationView
-      otp={otp}
-      onOtpChange={handleChange}
-      onSubmit={onSubmit}
-      isSubmitting={isPending}
-      error={formState.errors.otp?.message}
-      showResend={showResend}
-      onResendClick={handleResend}
-      isResending={isResending}
-      countdown={countdown}
-    />
+    <div className="glass w-full max-w-md mx-auto pt-2 pb-6 px-6">
+      <OtpVerficationView
+        otp={otp}
+        onOtpChange={handleChange}
+        onSubmit={onSubmit}
+        isSubmitting={isPending}
+        error={formState.errors.otp?.message}
+        showResend={showResend}
+        onResendClick={handleResend}
+        isResending={isResending}
+        countdown={countdown}
+      />
+    </div>
   );
 }
