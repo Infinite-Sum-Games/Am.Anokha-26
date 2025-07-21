@@ -78,7 +78,7 @@ export function EventFilters({
             placeholder="Search events..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full"
+            className="w-full bg-anokha-dark-600 text-anokha-gold-500 placeholder:text-anokha-gold-500/50"
           />
         </div>
 
@@ -87,7 +87,7 @@ export function EventFilters({
             <select
               value={sortOption}
               onChange={(e) => handleSortChange(e.target.value as SortOption)}
-              className="p-2 border rounded-md bg-white min-w-[140px]"
+              className="p-2 border rounded-md bg-anokha-dark-600 text-anokha-gold-500 min-w-[140px] border-anokha-blue-400"
             >
               <option value={SortOption.RELEVANCE}>Relevance</option>
               <option value={SortOption.DATE_EARLIEST}>Date (Earliest)</option>
@@ -121,7 +121,7 @@ export function EventFilters({
 
       {/* Row 2: Filter Controls - visible based on showFilters */}
       {showFilters && (
-        <Card className="p-4 bg-gray-50">
+        <Card className="p-4 bg-anokha-background/80">
           <div className="space-y-4">
             {/* Row 2 Layout - Responsive grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
@@ -135,7 +135,7 @@ export function EventFilters({
                       setShowTagsDropdown(!showTagsDropdown);
                       setShowDaysDropdown(false); // Close other dropdown
                     }}
-                    className="w-full justify-between h-10"
+                    className="w-full justify-between h-10 bg-anokha-dark-600 text-anokha-gold-500 hover:bg-anokha-blue-500 hover:text-white border-anokha-blue-400"
                   >
                     {selectedTags.length > 0
                       ? `${selectedTags.length} tags`
@@ -157,12 +157,12 @@ export function EventFilters({
                   </Button>
 
                   {showTagsDropdown && (
-                    <div className="absolute z-10 w-full mt-1 bg-white border rounded-md shadow-lg max-h-60 overflow-y-auto">
+                    <div className="absolute z-10 w-full mt-1 bg-anokha-dark-600 border border-anokha-blue-400 rounded-md shadow-lg max-h-60 overflow-y-auto text-anokha-gold-500">
                       <div className="p-2 space-y-1">
                         {tags.map((tag) => (
                           <label
                             key={tag}
-                            className="flex items-center space-x-2 p-2 hover:bg-gray-100 rounded cursor-pointer"
+                            className="flex items-center space-x-2 p-2 hover:bg-anokha-dark-700 rounded cursor-pointer text-anokha-gold-500"
                           >
                             <input
                               type="checkbox"
@@ -189,7 +189,7 @@ export function EventFilters({
                       setShowDaysDropdown(!showDaysDropdown);
                       setShowTagsDropdown(false); // Close other dropdown
                     }}
-                    className="w-full justify-between h-10"
+                    className="w-full justify-between h-10 bg-anokha-dark-600 text-anokha-gold-500 hover:bg-anokha-blue-500 hover:text-white border-anokha-blue-400"
                   >
                     {selectedDays.length > 0
                       ? `${selectedDays.length} days`
@@ -211,12 +211,12 @@ export function EventFilters({
                   </Button>
 
                   {showDaysDropdown && (
-                    <div className="absolute z-10 w-full mt-1 bg-white border rounded-md shadow-lg">
+                    <div className="absolute z-10 w-full mt-1 bg-anokha-dark-600 border border-anokha-blue-400 rounded-md shadow-lg text-anokha-gold-500">
                       <div className="p-2 space-y-1">
                         {dayOptions.map((day) => (
                           <label
                             key={day.value}
-                            className="flex items-center space-x-2 p-2 hover:bg-gray-100 rounded cursor-pointer"
+                            className="flex items-center space-x-2 p-2 hover:bg-anokha-dark-700 rounded cursor-pointer text-anokha-gold-500"
                           >
                             <input
                               type="checkbox"
@@ -244,19 +244,19 @@ export function EventFilters({
                       (value as 'workshop' | 'event') || 'all',
                     )
                   }
-                  className="inline-flex bg-muted/50 p-0.5 rounded-lg border border-border/50 overflow-hidden"
+                  className="inline-flex bg-anokha-dark-600 p-0.5 rounded-lg border border-anokha-blue-400 overflow-hidden"
                 >
                   <ToggleGroupItem
                     value="workshop"
                     size="sm"
-                    className="rounded-none border-0 data-[state=on]:bg-background data-[state=on]:shadow-sm data-[state=on]:scale-100 transition-all duration-200"
+                    className="rounded-none border-0 data-[state=on]:bg-anokha-dark-700 data-[state=on]:text-anokha-gold-500 data-[state=on]:shadow-sm data-[state=on]:scale-100 transition-all duration-200 text-anokha-blue-400"
                   >
                     Workshop
                   </ToggleGroupItem>
                   <ToggleGroupItem
                     value="event"
                     size="sm"
-                    className="rounded-none border-0 data-[state=on]:bg-background data-[state=on]:shadow-sm data-[state=on]:scale-100 transition-all duration-200"
+                    className="rounded-none border-0 data-[state=on]:bg-anokha-dark-700 data-[state=on]:text-anokha-gold-500 data-[state=on]:shadow-sm data-[state=on]:scale-100 transition-all duration-200 text-anokha-blue-400"
                   >
                     Event
                   </ToggleGroupItem>
@@ -274,19 +274,19 @@ export function EventFilters({
                       (value as 'technical' | 'non-technical') || 'all',
                     )
                   }
-                  className="inline-flex bg-muted/50 p-0.5 rounded-lg border border-border/50 overflow-hidden"
+                  className="inline-flex bg-anokha-dark-600 p-0.5 rounded-lg border border-anokha-blue-400 overflow-hidden"
                 >
                   <ToggleGroupItem
                     value="technical"
                     size="sm"
-                    className="rounded-none border-0 data-[state=on]:bg-background data-[state=on]:shadow-sm data-[state=on]:scale-100 transition-all duration-200"
+                    className="rounded-none border-0 data-[state=on]:bg-anokha-dark-700 data-[state=on]:text-anokha-gold-500 data-[state=on]:shadow-sm data-[state=on]:scale-100 transition-all duration-200 text-anokha-blue-400"
                   >
                     Technical
                   </ToggleGroupItem>
                   <ToggleGroupItem
                     value="non-technical"
                     size="sm"
-                    className="rounded-none border-0 data-[state=on]:bg-background data-[state=on]:shadow-sm data-[state=on]:scale-100 transition-all duration-200"
+                    className="rounded-none border-0 data-[state=on]:bg-anokha-dark-700 data-[state=on]:text-anokha-gold-500 data-[state=on]:shadow-sm data-[state=on]:scale-100 transition-all duration-200 text-anokha-blue-400"
                   >
                     Non-Tech
                   </ToggleGroupItem>
@@ -308,19 +308,19 @@ export function EventFilters({
                       (value as 'registered' | 'not-registered') || 'all',
                     )
                   }
-                  className="inline-flex bg-muted/50 p-0.5 rounded-lg border border-border/50 overflow-hidden"
+                  className="inline-flex bg-anokha-dark-600 p-0.5 rounded-lg border border-anokha-blue-400 overflow-hidden"
                 >
                   <ToggleGroupItem
                     value="registered"
                     size="sm"
-                    className="rounded-none border-0 data-[state=on]:bg-background data-[state=on]:shadow-sm data-[state=on]:scale-100 transition-all duration-200"
+                    className="rounded-none border-0 data-[state=on]:bg-anokha-dark-700 data-[state=on]:text-anokha-gold-500 data-[state=on]:shadow-sm data-[state=on]:scale-100 transition-all duration-200 text-anokha-blue-400"
                   >
                     Registered
                   </ToggleGroupItem>
                   <ToggleGroupItem
                     value="not-registered"
                     size="sm"
-                    className="rounded-none border-0 data-[state=on]:bg-background data-[state=on]:shadow-sm data-[state=on]:scale-100 transition-all duration-200"
+                    className="rounded-none border-0 data-[state=on]:bg-anokha-dark-700 data-[state=on]:text-anokha-gold-500 data-[state=on]:shadow-sm data-[state=on]:scale-100 transition-all duration-200 text-anokha-blue-400"
                   >
                     Not Registered
                   </ToggleGroupItem>
@@ -333,7 +333,7 @@ export function EventFilters({
                   variant="outline"
                   size="sm"
                   onClick={clearFilters}
-                  className="w-full transition-all duration-200 hover:bg-red-50 hover:border-red-200 hover:text-red-700 active:scale-95 active:transition-transform active:duration-75"
+                  className="w-full bg-anokha-dark-600 text-anokha-gold-500 border-anokha-blue-400 hover:bg-anokha-blue-500 hover:text-white transition-all duration-200 active:scale-95 active:transition-transform active:duration-75"
                 >
                   Clear All
                 </Button>
