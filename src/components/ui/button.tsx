@@ -9,16 +9,102 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default:
-          'bg-primary text-primary-foreground shadow hover:bg-primary/90',
-        destructive:
-          'bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90',
-        outline:
-          'border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground',
-        secondary:
-          'bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80',
-        ghost: 'hover:bg-accent hover:text-accent-foreground',
-        link: 'text-primary underline-offset-4 hover:underline',
+        // Primary button: Vibrant orange with white text, strong glow, and blue border on hover
+        default: `
+          bg-anokha-orange-500 
+          text-white 
+          shadow-[0_0_10px_rgba(255,115,0,0.6)] 
+          border-2 
+          border-transparent 
+          hover:bg-anokha-orange-600 
+          hover:border-anokha-blue-400 
+          focus:ring-2 
+          focus:ring-anokha-orange-300 
+          transition 
+          duration-200 
+          ease-in-out
+        `
+          .trim()
+          .replace(/\s+/g, ' '),
+
+        // Destructive button: Red background with proper contrast
+        destructive: `
+          bg-destructive 
+          text-destructive-foreground 
+          shadow-sm 
+          hover:bg-destructive/90 
+          focus:ring-2 
+          focus:ring-red-400 
+          transition 
+          duration-200 
+          ease-in-out
+        `
+          .trim()
+          .replace(/\s+/g, ' '),
+
+        // Outline button: Simple border with hover accent
+        outline: `
+          border 
+          border-input 
+          bg-background 
+          text-foreground 
+          shadow-sm 
+          hover:bg-accent 
+          hover:text-accent-foreground 
+          focus:ring-2 
+          focus:ring-accent 
+          transition 
+          duration-200 
+          ease-in-out
+        `
+          .trim()
+          .replace(/\s+/g, ' '),
+
+        // Secondary button: Deep blue background, gold text, neon shadow, orange border on hover
+        secondary: `
+          bg-anokha-blue-500 
+          text-anokha-gold-500 
+          shadow-[0_0_10px_rgba(0,128,255,0.5)] 
+          border-2 
+          border-transparent 
+          hover:bg-anokha-blue-700 
+          hover:border-anokha-orange-500 
+          focus:ring-2 
+          focus:ring-anokha-blue-300 
+          transition 
+          duration-200 
+          ease-in-out
+        `
+          .trim()
+          .replace(/\s+/g, ' '),
+
+        // Ghost button: Transparent background, appears on hover
+        ghost: `
+          bg-transparent 
+          text-foreground 
+          hover:bg-accent 
+          hover:text-accent-foreground 
+          focus:ring-2 
+          focus:ring-accent 
+          transition 
+          duration-200 
+          ease-in-out
+        `
+          .trim()
+          .replace(/\s+/g, ' '),
+
+        // Link button: Text only with underline on hover
+        link: `
+          text-primary 
+          underline-offset-4 
+          hover:underline 
+          focus:underline 
+          transition 
+          duration-200 
+          ease-in-out
+        `
+          .trim()
+          .replace(/\s+/g, ' '),
       },
       size: {
         default: 'h-9 px-4 py-2',
