@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap");
 
 @font-face {
   font-family: "Spinc";
@@ -40,50 +40,23 @@
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
     --radius: 0.5rem;
-    
+
     /* Anokha theme variables */
-    --anokha-primary: #0066FF;
-    --anokha-secondary: #FF7425;
-    --anokha-accent: #EABB54;
-    --anokha-background: #050A14;
-    --portal-glow: #FF5522;
+    --anokha-primary: #0066ff; /* anokha-blue: Mascot's goggles and flag in poster 2 (Secondary accent, glowing elements) */
+    --anokha-secondary: #ff7425; /* anokha-orange: Mascot's body color (both posters) (Primary accent, buttons, highlights) */
+    --anokha-accent: #eabb54; /* anokha-gold: "SEPTEMBER" text color in poster 2 (Accent text, especially for dates) */
+    --anokha-background: #050a14; /* anokha-dark: Dark space background in both posters (Main background color) */
+    --portal-glow: #ff5522; /* portal-glow: Glowing portal edges in poster 1 (Highlighting and glow effects) */
   }
-  
-  .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-  }
-  
+
   * {
     @apply border-border;
   }
-  
+
   body {
-    font-family: 'Inter', sans-serif;
+    font-family: "Inter", sans-serif;
     background-color: var(--anokha-background);
-    background-image: 
+    background-image:
       radial-gradient(circle at 20% 30%, rgba(255, 116, 37, 0.08) 0%, transparent 50%),
       radial-gradient(circle at 80% 60%, rgba(0, 102, 255, 0.08) 0%, transparent 50%);
     color: #fff;
@@ -92,7 +65,7 @@
   }
 
   h1 {
-    font-family: 'Montserrat', sans-serif;
+    font-family: "Montserrat", sans-serif;
   }
 
   ::-webkit-scrollbar {
@@ -100,7 +73,7 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #090F1A;
+    background: #090f1a;
   }
 
   ::-webkit-scrollbar-thumb {
@@ -133,13 +106,13 @@
 @layer components {
   /* Glass effect */
   .glass {
-    @apply bg-anokha-dark-600 bg-opacity-60 backdrop-blur-md border border-opacity-30 border-anokha-blue-600 rounded-xl shadow-glass;
+    @apply bg-anokha-dark-600 bg-opacity-60 backdrop-blur-md border border-opacity-30 border-anokha-blue-500 rounded-xl shadow-glass;
     position: relative;
     overflow: hidden;
   }
-  
+
   .glass::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 0;
     left: 0;
@@ -147,7 +120,7 @@
     height: 1px;
     background: linear-gradient(90deg, transparent, rgba(0, 102, 255, 0.5), transparent);
   }
-  
+
   /* Anokha Portal */
   .anokha-portal {
     @apply relative overflow-hidden;
@@ -158,9 +131,9 @@
     border: 2px solid rgba(255, 116, 37, 0.6);
     background: linear-gradient(180deg, rgba(255, 116, 37, 0.1) 0%, rgba(234, 187, 84, 0.1) 100%);
   }
-  
+
   .anokha-portal::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: -5px;
     border-radius: inherit;
@@ -168,25 +141,27 @@
     z-index: -1;
     animation: portal-pulse 4s ease-in-out infinite;
   }
-  
+
   /* Essential buttons */
   .glass-button {
     @apply px-6 py-2.5 bg-anokha-blue-500 bg-opacity-20 backdrop-blur-sm text-anokha-blue-300 rounded-md border border-anokha-blue-400 border-opacity-50 hover:bg-opacity-30 transition-all duration-300 hover:shadow-neon-blue font-medium;
   }
-  
+
   .tech-button {
     @apply relative px-6 py-2.5 bg-anokha-dark-500 rounded-md border border-anokha-blue-500 text-anokha-blue-400 font-tech font-medium uppercase tracking-wider transition-all duration-300 hover:shadow-neon-blue;
   }
-  
+
   /* Essential text styles */
   .neon-heading {
     @apply text-anokha-blue-400 font-display font-bold animate-glow-blue;
   }
-  
+
   .tech-heading {
-    @apply font-tech uppercase tracking-wider text-anokha-gold-500 animate-glow-gold;
+    @apply font-tech uppercase tracking-wider animate-glow-gold;
+    color: #eabb54;
+    /* tech-heading: Mimics "STAY TUNED" typography from poster 1 (uppercase, wide tracking, gold color, glow effect) */
   }
-  
+
   .gradient-text {
     @apply font-bold;
     background-image: linear-gradient(135deg, var(--anokha-primary), var(--anokha-secondary));
@@ -194,7 +169,7 @@
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
-  
+
   /* Spinc font utility */
   .font-spinc {
     font-family: "Spinc", sans-serif;
@@ -203,12 +178,25 @@
 
 /* Essential animations */
 @keyframes portal-pulse {
-  0%, 100% { opacity: 0.6; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.05); }
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
 }
 
 @keyframes atmosphere-shift {
-  0% { background-position: 0% 0%; }
-  50% { background-position: 100% 100%; }
-  100% { background-position: 0% 0%; }
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
 }
