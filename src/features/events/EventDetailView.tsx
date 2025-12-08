@@ -15,6 +15,7 @@ import { ErrorBlock } from '@/components/ErrorBlock';
 import EventDetail from '@/components/events/EventDetail';
 import EventDetailSkeleton from '@/components/events/EventDetailSkeleton';
 import { useEventById } from '@/hooks/useEventById';
+import { useEventRegistration } from '@/hooks/useEventRegistration';
 import { useAuthStore } from '@/stores/auth.store';
 
 interface EventDetailViewProps {
@@ -28,6 +29,10 @@ export default function EventDetailView({ eventId }: EventDetailViewProps) {
 
   // Fetch event data
   const { data: event, isLoading, error } = useEventById(eventId);
+
+  // Event Registration Hook
+  const { registrationStatus, isStatusLoading, register, isRegistering } =
+    useEventRegistration(eventId);
 
   // Star/Unstar mutation
   // TODO: Implement actual star service call
@@ -48,27 +53,9 @@ export default function EventDetailView({ eventId }: EventDetailViewProps) {
     },
   });
 
-  // Register mutation
-  // TODO: Implement actual registration service call
-  const registerMutation = useMutation({
-    mutationFn: async () => {
-      // Placeholder - replace with actual API call
-      // For group events, this should open a registration form
-      // For individual events, this should register directly
-      // return EventService.registerForEvent(eventId, registrationData);
-      await new Promise((resolve) => setTimeout(resolve, 500));
-      return { success: true };
-    },
-    onSuccess: () => {
-      toast.success('Successfully registered for event!');
-      queryClient.invalidateQueries({ queryKey: ['event', eventId] });
-      queryClient.invalidateQueries({ queryKey: ['events'] });
-      queryClient.invalidateQueries({ queryKey: ['registeredEvents'] });
-    },
-    onError: () => {
-      toast.error('Failed to register for event');
-    },
-  });
+  // Check if user is registered either from event object or registration status
+  const isRegistered =
+    event?.isRegistered || (registrationStatus?.isRegistered ?? false);
 
   // Handlers
   const handleStarToggle = () => {
@@ -87,6 +74,11 @@ export default function EventDetailView({ eventId }: EventDetailViewProps) {
       return;
     }
 
+    if (isRegistered) {
+      toast.success('You are already registered for this event');
+      return;
+    }
+
     // Check if group event - should open a team registration form
     if (event?.is_group) {
       // TODO: Open team registration modal/form
@@ -95,7 +87,7 @@ export default function EventDetailView({ eventId }: EventDetailViewProps) {
     }
 
     // Individual event - register directly
-    registerMutation.mutate();
+    register(undefined);
   };
 
   const handleFeedback = () => {
@@ -184,9 +176,9 @@ export default function EventDetailView({ eventId }: EventDetailViewProps) {
         event={event}
         onStarToggle={user ? handleStarToggle : undefined}
         onRegister={user ? handleRegister : undefined}
-        onFeedback={user && event.isRegistered ? handleFeedback : undefined}
+        onFeedback={user && isRegistered ? handleFeedback : undefined}
         isStarLoading={starMutation.isPending}
-        isRegisterLoading={registerMutation.isPending}
+        isRegisterLoading={isRegistering}
         isLoggedIn={!!user}
       />
     </main>
